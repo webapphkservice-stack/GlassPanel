@@ -33,6 +33,9 @@ if (isProduction) {
 
 module.exports = {
   port: parseInt(process.env.PORT || '3000', 10),
+  // 生产环境通过 nginx 反代访问时应绑定 127.0.0.1，
+  // 避免面板端口直接暴露公网（.env 设置 HOST=127.0.0.1）
+  host: process.env.HOST || '0.0.0.0',
   nodeEnv: process.env.NODE_ENV || 'development',
   jwtSecret: jwtSecret || 'dev-only-default-change-me',
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',

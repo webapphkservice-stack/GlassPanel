@@ -30,8 +30,8 @@ ensureAdmin()
     logger.error('Old job files cleanup failed', { error: err.message });
   })
   .then(() => {
-    const server = app.listen(config.port, () => {
-      logger.info(`Glass Panel server running at http://localhost:${config.port} [${config.nodeEnv}]`);
+    const server = app.listen(config.port, config.host, () => {
+      logger.info(`Glass Panel server running at http://${config.host}:${config.port} [${config.nodeEnv}]`);
     });
 
     // 数据库定时备份调度器：随服务启动，进程内每分钟检查一次
