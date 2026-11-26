@@ -2515,6 +2515,8 @@ async function listApps() {
   const pkg = detectPkgManager();
   const apps = [];
   for (const app of APPS) {
+    // 3x-ui 已下架：不在应用中心显示安装卡片（已装服务器的卸载入口走系统服务管理）
+    if (app.key === '3x-ui') continue;
     // 系统更新卡片：只统计可用更新数量，不涉及服务与包安装状态
     if (app.systemUpdate) {
       const info = await checkSystemUpdates();
